@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="ALISTIC UNIVERSE — The official fan experience. Exclusive drops, unreleased music, behind-the-scenes, and more."/>
+<meta property="og:title" content="ALISTIC UNIVERSE"/>
+<meta property="og:description" content="New era loading..."/>
+<meta name="theme-color" content="#0a0604"/>
+<title>ALISTIC UNIVERSE — New Era Loading</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #080503;
+  --bg2: #0f0904;
+  --bg3: #150d06;
+  --amber: #e8a020;
+  --amber2: #f5c060;
+  --red: #c83010;
+  --red2: #e84020;
+  --teal: #20c8a0;
+  --fog: rgba(200,80,20,0.08);
+  --fog2: rgba(232,160,32,0.12);
+  --text: #f0d8b0;
+  --text2: #a08060;
+  --text3: #604030;
+  --border: rgba(232,160,32,0.15);
+  --border2: rgba(232,160,32,0.3);
+  --glow: 0 0 20px rgba(232,160,32,0.3);
+  --glow-red: 0 0 20px rgba(200,48,16,0.4);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  background-image: url(https://ibb.co/zTKV3T3x);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+#cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--amber);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s;
+  box-shadow: 0 0 12px var(--amber);
+}
+#cursor-ring {
+  position: fixed;
+  width: 28px; height: 28px;
+  border: 1px solid rgba(232,160,32,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.15s, width 0.2s, height 0.2s;
+}
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.4;
+}
+
+/* FOG GRADIENT */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(200,60,10,0.06) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 20% 80%, rgba(32,200,160,0.03) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 40% at 80% 80%, rgba(232,160,32,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* LOADING SCREEN */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease;
+}
+#loading-screen.fade-out { opacity: 0; pointer-events: none; }
+
+.loading-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 10vw, 120px);
+  color: var(--amber);
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 60px rgba(232,160,32,0.4), 0 0 120px rgba(200,60,10,0.3);
+  animation: flicker 3s infinite;
+}
+.loading-sub {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--red2);
+  letter-spacing: 0.2em;
+  margin-top: 16px;
+  animation: pulse 1.5s infinite;
+}
+.loading-bar {
+  width: 200px;
+  height: 2px;
+  background: var(--bg3);
+  margin-top: 32px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.loading-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--amber));
+  animation: load 2s ease forwards;
+  box-shadow: 0 0 8px var(--amber);
+}
+
+@keyframes load { from { width: 0; } to { width: 100%; } }
+@keyframes flicker {
+  0%,95%,100% { opacity: 1; }
+  96% { opacity: 0.8; }
+  97% { opacity: 1; }
+  98% { opacity: 0.6; }
+  99% { opacity: 1; }
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes scanline {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+@keyframes glow-pulse {
+  0%,100% { box-shadow: var(--glow); }
+  50% { box-shadow: 0 0 40px rgba(232,160,32,0.5); }
+}
+
+/* SCANLINE on loading */
+#loading-screen::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(232,160,32,0.3), transparent);
+  animation: scanline 3s linear infinite;
+}
+
+/* MAIN LAYOUT */
+#app {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.3s;
+}
+#app.visible { opacity: 1; }
+
+/* TOP BAR */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 52px;
+  background: rgba(8,5,3,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 500;
+}
+.topbar-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--amber);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 20px rgba(232,160,32,0.5);
+}
+.topbar-version {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.15em;
+}
+.topbar-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+}
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 8px var(--teal);
+  animation: pulse 2s infinite;
+}
+
+/* NAV */
+.nav {
+  position: fixed;
+  left: 0; top: 52px; bottom: 0;
+  width: 200px;
+  background: rgba(8,5,3,0.7);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  z-index: 400;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-section {
+  padding: 0 16px;
+  margin-bottom: 4px;
+}
+.nav-section-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  margin-top: 16px;
+  padding: 0 8px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text2);
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  margin-bottom: 2px;
+  text-decoration: none;
+}
+.nav-item:hover, .nav-item.active {
+  background: rgba(232,160,32,0.08);
+  color: var(--amber);
+  border-color: var(--border);
+}
+.nav-item.active {
+  border-color: var(--border2);
+  box-shadow: var(--glow);
+}
+.nav-icon { font-size: 14px; opacity: 0.8; }
+.nav-badge {
+  margin-left: auto;
+  font-size: 9px;
+  background: var(--red);
+  color: white;
+  padding: 1px 5px;
+  border-radius: 20px;
+}
+
+/* MAIN CONTENT */
+.main {
+  margin-left: 200px;
+  margin-top: 52px;
+  padding: 32px 28px;
+  min-height: calc(100vh - 52px);
+}
+
+/* PANELS */
+.panel {
+  display: none;
+  animation: fadeUp 0.4s ease forwards;
+}
+.panel.active { display: block; }
+
+/* HERO PANEL */
+.hero {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 60px 48px;
+  background: linear-gradient(135deg, rgba(200,48,16,0.08) 0%, transparent 60%),
+              linear-gradient(225deg, rgba(232,160,32,0.06) 0%, transparent 60%);
+  margin-bottom: 24px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(200,60,10,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-era {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--red2);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  animation: pulse 2s infinite;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 96px);
+  color: var(--amber);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 60px rgba(232,160,32,0.3);
+  margin-bottom: 8px;
+}
+.hero-sub {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  color: var(--red2);
+  letter-spacing: 0.05em;
+  margin-bottom: 24px;
+}
+.hero-desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  padding: 10px 20px;
+  border-radius: 3px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary {
+  background: var(--amber);
+  color: var(--bg);
+  border-color: var(--amber);
+  font-weight: 700;
+}
+.btn-primary:hover {
+  background: var(--amber2);
+  box-shadow: 0 0 24px rgba(232,160,32,0.4);
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--amber);
+  border-color: var(--border2);
+}
+.btn-ghost:hover {
+  background: rgba(232,160,32,0.08);
+  box-shadow: var(--glow);
+}
+.btn-red {
+  background: transparent;
+  color: var(--red2);
+  border-color: rgba(200,48,16,0.4);
+}
+.btn-red:hover {
+  background: rgba(200,48,16,0.12);
+  box-shadow: var(--glow-red);
+}
+
+/* STATS ROW */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: rgba(15,9,4,0.8);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--amber);
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(232,160,32,0.3);
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* SECTION TITLES */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--amber);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border2), transparent);
+}
+.section-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+}
+
+/* PLAYER */
+.player-card {
+  background: rgba(15,9,4,0.9);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.player-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.player-art {
+  width: 64px; height: 64px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--red) 0%, var(--bg3) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border: 1px solid var(--border2);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.player-art.playing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(232,160,32,0.1);
+  animation: pulse 1s infinite;
+}
+.player-track { flex: 1; }
+.player-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--amber);
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+.player-artist {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text2);
+  margin-top: 4px;
+}
+.player-controls {
+  padding: 16px 20px;
+}
+.progress-bar {
+  position: relative;
+  height: 3px;
+  background: var(--bg3);
+  border-radius: 2px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--amber));
+  border-radius: 2px;
+  transition: width 0.1s;
+  position: relative;
+}
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  right: -4px; top: -3px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  margin-bottom: 16px;
+}
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.ctrl-btn {
+  background: none;
+  border: none;
+  color: var(--text2);
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.1s;
+  padding: 4px;
+}
+.ctrl-btn:hover { color: var(--amber); }
+.ctrl-btn.play {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border2);
+  background: rgba(232,160,32,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: var(--glow);
+  color: var(--amber);
+}
+.ctrl-btn.play:hover {
+  background: rgba(232,160,32,0.18);
+  transform: scale(1.05);
+}
+
+/* TRACK LIST */
+.track-list { padding: 0 20px 16px; }
+.track-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: 1px solid transparent;
+}
+.track-item:hover {
+  background: rgba(232,160,32,0.05);
+  border-color: var(--border);
+}
+.track-item.playing {
+  background: rgba(232,160,32,0.08);
+  border-color: var(--border);
+}
+.track-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text3);
+  width: 20px;
+  text-align: center;
+}
+.track-num.active {
+  color: var(--amber);
+  animation: pulse 1s infinite;
+}
+.track-info { flex: 1; }
+.track-name {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+}
+.track-name.playing { color: var(--amber); }
+.track-feat {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+.track-duration {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text3);
+}
+.track-locked {
+  font-size: 12px;
+  color: var(--text3);
+}
+
+/* NOTES */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.note-card {
+  background: rgba(15,9,4,0.8);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  position: relative;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.note-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+}
+.note-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red), var(--amber));
+  border-radius: 6px 6px 0 0;
+}
+.note-date {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+}
+.note-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--amber);
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+.note-body {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+.note-tag {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--red2);
+  border: 1px solid rgba(200,48,16,0.3);
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* GUESTBOOK */
+.guestbook-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  max-height: 420px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border2) transparent;
+}
+.guest-entry {
+  background: rgba(15,9,4,0.8);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  animation: fadeUp 0.3s ease;
+}
+.guest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.guest-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--amber);
+  font-weight: 700;
+}
+.guest-city {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+}
+.guest-time {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text3);
+}
+.guest-msg {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.guest-form {
+  background: rgba(15,9,4,0.8);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.form-input {
+  background: rgba(8,5,3,0.8);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus {
+  border-color: var(--border2);
+  box-shadow: 0 0 12px rgba(232,160,32,0.12);
+}
+.form-input::placeholder { color: var(--text3); }
+textarea.form-input {
+  resize: vertical;
+  min-height: 80px;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+/* TERMINAL */
+.terminal {
+  background: rgba(5,3,1,0.95);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+.terminal-bar {
+  background: rgba(20,12,5,0.9);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.term-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.term-dot:nth-child(1) { background: #ff5f57; }
+.term-dot:nth-child(2) { background: #febc2e; }
+.term-dot:nth-child(3) { background: #28c840; }
+.term-title {
+  margin-left: 8px;
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+}
+.terminal-body {
+  padding: 20px;
+  min-height: 300px;
+  max-height: 500px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.term-line {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text2);
+}
+.term-line.prompt { color: var(--amber); }
+.term-line.output { color: var(--text2); }
+.term-line.error { color: var(--red2); }
+.term-line.success { color: var(--teal); }
+.term-line.info { color: var(--amber2); }
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding: 12px 20px;
+}
+.term-prompt-label {
+  font-size: 12px;
+  color: var(--amber);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.term-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  caret-color: var(--amber);
+}
+
+/* COUNTDOWN */
+.leak-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.leak-card {
+  background: rgba(15,9,4,0.9);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+.leak-card.expired { opacity: 0.5; }
+.leak-thumb {
+  height: 140px;
+  background: linear-gradient(135deg, rgba(200,48,16,0.2), rgba(8,5,3,0.9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.leak-status-badge {
+  position: absolute;
+  top: 10px; right: 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.badge-live {
+  background: rgba(200,48,16,0.3);
+  color: var(--red2);
+  border: 1px solid rgba(200,48,16,0.4);
+  animation: pulse 1s infinite;
+}
+.badge-soon {
+  background: rgba(232,160,32,0.15);
+  color: var(--amber);
+  border: 1px solid var(--border2);
+}
+.badge-gone {
+  background: rgba(60,40,20,0.3);
+  color: var(--text3);
+  border: 1px solid var(--border);
+}
+.leak-info { padding: 14px 16px; }
+.leak-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--amber);
+  letter-spacing: 0.03em;
+}
+.leak-desc {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+.countdown-row {
+  display: flex;
+  gap: 8px;
+}
+.countdown-unit { text-align: center; }
+.countdown-num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--amber2);
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(232,160,32,0.3);
+}
+.countdown-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.countdown-sep {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--text3);
+  line-height: 1.2;
+  padding-top: 2px;
+}
+
+/* POLLS */
+.poll-card {
+  background: rgba(15,9,4,0.9);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.poll-question {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--amber);
+  letter-spacing: 0.03em;
+  margin-bottom: 20px;
+}
+.poll-option {
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.poll-option-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 6px;
+}
+.poll-bar-bg {
+  height: 6px;
+  background: var(--bg3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.poll-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--amber));
+  border-radius: 3px;
+  transition: width 0.6s ease;
+  box-shadow: 0 0 8px rgba(232,160,32,0.3);
+}
+.poll-bar-fill.voted {
+  background: linear-gradient(90deg, var(--amber), var(--amber2));
+}
+
+/* FAN CARD */
+.fan-card-wrap {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.fan-card-preview {
+  flex-shrink: 0;
+}
+.fan-card-el {
+  width: 300px;
+  background: linear-gradient(135deg, #0f0904 0%, #1a0b05 50%, #0a0604 100%);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(232,160,32,0.15), 0 0 80px rgba(200,48,16,0.08);
+}
+.fan-card-el::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse 60% 60% at 60% 40%, rgba(200,48,16,0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+.fc-header {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 0.3em;
+  margin-bottom: 16px;
+}
+.fc-artist {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--amber);
+  line-height: 0.9;
+  text-shadow: 0 0 30px rgba(232,160,32,0.4);
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.fc-sub {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--red2);
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+.fc-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--border2), transparent);
+  margin-bottom: 16px;
+}
+.fc-fan-name {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.fc-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--text);
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+.fc-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.fc-stat { text-align: center; }
+.fc-stat-val {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--amber2);
+}
+.fc-stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.fc-id {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 0.15em;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.fan-card-form { flex: 1; min-width: 240px; }
+.fan-card-form label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+
+/* CALENDAR */
+.calendar-wrap {
+  background: rgba(15,9,4,0.9);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.cal-month {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--amber);
+  letter-spacing: 0.05em;
+}
+.cal-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--amber);
+  width: 32px; height: 32px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.cal-btn:hover { background: rgba(232,160,32,0.08); border-color: var(--border2); }
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-day-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding: 4px;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  border: 1px solid transparent;
+}
+.cal-day:hover { background: rgba(232,160,32,0.06); border-color: var(--border); }
+.cal-day.today {
+  background: rgba(232,160,32,0.12);
+  border-color: var(--border2);
+  color: var(--amber);
+  box-shadow: var(--glow);
+}
+.cal-day.has-event { color: var(--amber2); }
+.cal-day.has-event::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--red2);
+}
+.cal-day.empty { opacity: 0; cursor: default; }
+.cal-events-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cal-event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: rgba(8,5,3,0.6);
+}
+.cal-event-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.cal-event-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--amber);
+  min-width: 80px;
+}
+.cal-event-title { font-size: 13px; color: var(--text); flex: 1; }
+.cal-event-type {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* VAULT */
+.vault-card {
+  background: rgba(15,9,4,0.9);
+  border: 1px solid rgba(200,48,16,0.25);
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.vault-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(200,48,16,0.06) 0%, transparent 70%);
+}
+.vault-lock { font-size: 48px; margin-bottom: 16px; }
+.vault-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--red2);
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.vault-desc {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text3);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+.vault-progress {
+  background: var(--bg3);
+  height: 4px;
+  border-radius: 2px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.vault-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--amber));
+  border-radius: 2px;
+  width: 0%;
+  box-shadow: 0 0 8px var(--amber);
+}
+.vault-progress-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text3);
+  margin-bottom: 20px;
+  letter-spacing: 0.1em;
+}
+.referral-code-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(8,5,3,0.8);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+}
+.referral-code-val {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--amber);
+  letter-spacing: 0.2em;
+  flex: 1;
+  text-align: center;
+}
+
+/* MOBILE NAV */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(8,5,3,0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  z-index: 400;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav-inner {
+  display: flex;
+  padding: 8px 4px;
+  gap: 2px;
+  min-width: min-content;
+}
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  min-width: 60px;
+}
+.mobile-nav-item.active {
+  background: rgba(232,160,32,0.08);
+  border-color: var(--border);
+}
+.mobile-nav-icon { font-size: 18px; }
+.mobile-nav-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text3);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.mobile-nav-item.active .mobile-nav-label { color: var(--amber); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav { display: none; }
+  .mobile-nav { display: flex; }
+  .main { margin-left: 0; padding: 16px 14px 80px; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .fan-card-wrap { flex-direction: column; }
+  .form-row { grid-template-columns: 1fr; }
+  #cursor, #cursor-ring { display: none; }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* GRID UTILS */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-6 { margin-bottom: 24px; }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-title">ALISTIC</div>
+  <div class="loading-sub">◈ NEW ERA LOADING ◈</div>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="topbar-logo">ALISTIC UNIVERSE</div>
+      <div class="topbar-version">v1.0</div>
+    </div>
+    <div class="topbar-status">
+      <div class="status-dot"></div>
+      LIVE
+    </div>
+  </div>
+
+  <!-- SIDEBAR NAV -->
+  <nav class="nav">
+    <div class="nav-section-label" style="padding:0 24px;">Main</div>
+    <div class="nav-section">
+      <a class="nav-item active" onclick="showPanel('home')">
+        <span class="nav-icon">⚡</span> Home
+      </a>
+      <a class="nav-item" onclick="showPanel('player')">
+        <span class="nav-icon">🎵</span> Music
+      </a>
+      <a class="nav-item" onclick="showPanel('notes')">
+        <span class="nav-icon">📝</span> Notes
+      </a>
+    </div>
+    <div class="nav-section-label" style="padding:0 24px;">Fan Zone</div>
+    <div class="nav-section">
+      <a class="nav-item" onclick="showPanel('leaks')">
+        <span class="nav-icon">💧</span> Leaks
+        <span class="nav-badge">3</span>
+      </a>
+      <a class="nav-item" onclick="showPanel('polls')">
+        <span class="nav-icon">📊</span> Polls
+      </a>
+      <a class="nav-item" onclick="showPanel('fancard')">
+        <span class="nav-icon">🪪</span> Fan Card
+      </a>
+      <a class="nav-item" onclick="showPanel('guestbook')">
+        <span class="nav-icon">📒</span> Guestbook
+      </a>
+      <a class="nav-item" onclick="showPanel('calendar')">
+        <span class="nav-icon">📅</span> Calendar
+      </a>
+    </div>
+    <div class="nav-section-label" style="padding:0 24px;">Secret</div>
+    <div class="nav-section">
+      <a class="nav-item" onclick="showPanel('vault')">
+        <span class="nav-icon">🔐</span> The Vault
+      </a>
+      <a class="nav-item" onclick="showPanel('terminal')">
+        <span class="nav-icon">⬛</span> Terminal
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- HOME -->
+    <div id="panel-home" class="panel active">
+      <div class="hero">
+        <div class="hero-era">◈ ALISTIC UNIVERSE — MIC DROP ◈</div>
+        <div class="hero-title">ALISTIC</div>
+        <div class="hero-sub">NEW ERA LOADING</div>
+        <div class="hero-desc">You found it. The official underground hub for the real ones. Exclusive music, unfiltered notes, time-limited drops — and a few things you'll have to unlock.</div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showPanel('player')">▶ Play Music</button>
+          <button class="btn btn-ghost" onclick="showPanel('leaks')">💧 Latest Leaks</button>
+          <button class="btn btn-red" onclick="showPanel('vault')">🔐 The Vault</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="counter-fans">0</div>
+          <div class="stat-label">Fans In</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Tracks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Live Drops</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="counter-days">0</div>
+          <div class="stat-label">Days to Drop</div>
+        </div>
+      </div>
+
+      <div class="section-title mb-4">Latest From Alistic</div>
+      <div class="notes-grid">
+        <div class="note-card">
+          <div class="note-date">06 JUN 2026 — 02:14</div>
+          <div class="note-title">Can't sleep again</div>
+          <div class="note-body">The new track has been sitting in the studio for 3 weeks. Tonight it clicked. Something shifted. You'll hear it soon.</div>
+          <span class="note-tag">personal</span>
+        </div>
+        <div class="note-card">
+          <div class="note-date">01 JUN 2026 — 19:30</div>
+          <div class="note-title">The drop is real</div>
+          <div class="note-body">Been asked about this for months. All I can say is — the era has a name now. July has something waiting for you.</div>
+          <span class="note-tag">announcement</span>
+        </div>
+        <div class="note-card">
+          <div class="note-date">28 MAY 2026 — 11:00</div>
+          <div class="note-title">Lahore sessions</div>
+          <div class="note-body">Something about recording in your own city changes everything. The air sounds different here. The reverb hits different.</div>
+          <span class="note-tag">studio</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUSIC PLAYER -->
+    <div id="panel-player" class="panel">
+      <div class="section-title mb-4">Music Player</div>
+      <div class="section-meta">◈ ALISTIC — SELECTED WORKS</div>
+
+      <div class="player-card mb-6">
+        <div class="player-header">
+          <div class="player-art" id="player-art">🎵</div>
+          <div class="player-track">
+            <div class="player-title" id="now-playing-title">Select a track</div>
+            <div class="player-artist" id="now-playing-artist">ALISTIC</div>
+          </div>
+        </div>
+        <div class="player-controls">
+          <div class="progress-bar" id="progress-bar" onclick="seekTrack(event)">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+          <div class="time-row">
+            <span id="time-current">0:00</span>
+            <span id="time-total">0:00</span>
+          </div>
+          <div class="control-row">
+            <button class="ctrl-btn" onclick="prevTrack()">⏮</button>
+            <button class="ctrl-btn play" id="play-btn" onclick="togglePlay()">▶</button>
+            <button class="ctrl-btn" onclick="nextTrack()">⏭</button>
+          </div>
+        </div>
+        <div class="track-list">
+          <div id="track-items"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div id="panel-notes" class="panel">
+      <div class="section-title mb-4">Notes from Alistic</div>
+      <div class="section-meta">◈ RAW THOUGHTS — UNFILTERED</div>
+      <div class="notes-grid">
+        <div class="note-card">
+          <div class="note-date">06 JUN 2026 — 02:14</div>
+          <div class="note-title">Can't sleep again</div>
+          <div class="note-body">The new track has been sitting in the studio for 3 weeks. Tonight it clicked. Something shifted. You'll hear it soon. Trust the process even when it's 2am and nothing makes sense.</div>
+          <span class="note-tag">personal</span>
+        </div>
+        <div class="note-card">
+          <div class="note-date">01 JUN 2026 — 19:30</div>
+          <div class="note-title">The drop is real</div>
+          <div class="note-body">Been asked about this for months. All I can say is — the era has a name now. July has something waiting for you. I don't make promises lightly.</div>
+          <span class="note-tag">announcement</span>
+        </div>
+        <div class="note-card">
+          <div class="note-date">28 MAY 2026 — 11:00</div>
+          <div class="note-title">Lahore sessions</div>
+          <div class="note-body">Something about recording in your own city changes everything. The air sounds different here. The reverb hits different. Home is the best studio.</div>
+          <span class="note-tag">studio</span>
+        </div>
+        <div class="note-card">
+          <div class="note-date">20 MAY 2026 — 00:47</div>
+          <div class="note-title">Why I make music</div>
+          <div class="note-body">Not for the numbers. Never was. It's for the 3am person who needed to feel less alone. If you're reading this — you know who you are.</div>
+          <span class="note-tag">thoughts</span>
+        </div>
+        <div class="note-card">
+          <div class="note-date">12 MAY 2026 — 16:20</div>
+          <div class="note-title">Collab teaser</div>
+          <div class="note-body">Can't say the name yet. But if you've been following closely — you already know the vibe. Two worlds colliding. The universe is cooking.</div>
+          <span class="note-tag">collab</span>
+        </div>
+        <div class="note-card">
+          <div class="note-date">04 MAY 2026 — 08:00</div>
+          <div class="note-title">The fog photo</div>
+          <div class="note-body">That image of me walking. People keep asking where it was taken. I won't say. Some things are better left as feelings than locations.</div>
+          <span class="note-tag">personal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEAKS -->
+    <div id="panel-leaks" class="panel">
+      <div class="section-title mb-4">Time-Limited Drops</div>
+      <div class="section-meta">◈ CATCH THEM BEFORE THEY VANISH</div>
+      <div class="leak-grid" id="leak-grid"></div>
+    </div>
+
+    <!-- POLLS -->
+    <div id="panel-polls" class="panel">
+      <div class="section-title mb-4">Fan Polls</div>
+      <div class="section-meta">◈ YOUR VOTE SHAPES WHAT COMES NEXT</div>
+
+      <div class="poll-card">
+        <div class="poll-question">Which vibe should the next project hit?</div>
+        <div id="poll1-options"></div>
+        <div id="poll1-voted" style="display:none;font-family:var(--font-mono);font-size:11px;color:var(--teal);margin-top:12px;letter-spacing:0.1em;">✓ VOTE RECORDED</div>
+      </div>
+
+      <div class="poll-card">
+        <div class="poll-question">Pick your favourite Alistic track so far</div>
+        <div id="poll2-options"></div>
+        <div id="poll2-voted" style="display:none;font-family:var(--font-mono);font-size:11px;color:var(--teal);margin-top:12px;letter-spacing:0.1em;">✓ VOTE RECORDED</div>
+      </div>
+
+      <div class="poll-card">
+        <div class="poll-question">Where should the next show happen?</div>
+        <div id="poll3-options"></div>
+        <div id="poll3-voted" style="display:none;font-family:var(--font-mono);font-size:11px;color:var(--teal);margin-top:12px;letter-spacing:0.1em;">✓ VOTE RECORDED</div>
+      </div>
+    </div>
+
+    <!-- FAN CARD -->
+    <div id="panel-fancard" class="panel">
+      <div class="section-title mb-4">Your Fan Card</div>
+      <div class="section-meta">◈ GENERATE YOUR OFFICIAL ALISTIC IDENTITY</div>
+      <div class="fan-card-wrap">
+        <div class="fan-card-preview">
+          <div class="fan-card-el" id="fan-card-el">
+            <div class="fc-header">ALISTIC UNIVERSE — OFFICIAL FAN CARD</div>
+            <div class="fc-artist">ALISTIC</div>
+            <div class="fc-sub">NEW ERA LOADING</div>
+            <div class="fc-divider"></div>
+            <div class="fc-fan-name">Fan Name</div>
+            <div class="fc-name" id="fc-name-display">YOUR NAME</div>
+            <div class="fc-stats">
+              <div class="fc-stat">
+                <div class="fc-stat-val" id="fc-since">2026</div>
+                <div class="fc-stat-lbl">Since</div>
+              </div>
+              <div class="fc-stat">
+                <div class="fc-stat-val" id="fc-city-display">—</div>
+                <div class="fc-stat-lbl">City</div>
+              </div>
+              <div class="fc-stat">
+                <div class="fc-stat-val" id="fc-tier">01</div>
+                <div class="fc-stat-lbl">Tier</div>
+              </div>
+            </div>
+            <div class="fc-id" id="fc-id">ID: ALISTIC-000000</div>
+          </div>
+          <button class="btn btn-ghost" style="width:300px;margin-top:12px;" onclick="saveCard()">⬇ Save Card</button>
+        </div>
+        <div class="fan-card-form">
+          <label>Your Name</label>
+          <input class="form-input" id="fc-name-input" placeholder="Enter your name" oninput="updateCard()"/>
+          <label>Your City</label>
+          <input class="form-input" id="fc-city-input" placeholder="Lahore, Karachi, Mumbai..." oninput="updateCard()"/>
+          <label>Fan Since</label>
+          <input class="form-input" id="fc-since-input" placeholder="2024" oninput="updateCard()"/>
+          <label>Favorite Song</label>
+          <input class="form-input" id="fc-song-input" placeholder="Your top Alistic track"/>
+          <div style="margin-top:20px;">
+            <button class="btn btn-primary" onclick="generateCard()">✦ Generate Card</button>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);margin-top:16px;line-height:1.8;">
+            Screenshot your card &amp; share it.<br/>Tag <span style="color:var(--amber);">@alisticmusic</span> for a repost.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GUESTBOOK -->
+    <div id="panel-guestbook" class="panel">
+      <div class="section-title mb-4">Guestbook</div>
+      <div class="section-meta">◈ LEAVE YOUR MARK</div>
+      <div class="guestbook-list" id="guestbook-list"></div>
+      <div class="guest-form">
+        <div class="form-row">
+          <input class="form-input" id="gb-name" placeholder="Your name"/>
+          <input class="form-input" id="gb-city" placeholder="Your city"/>
+        </div>
+        <textarea class="form-input" id="gb-msg" placeholder="Leave a message for Alistic..."></textarea>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="postGuest()">◈ Post</button>
+      </div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div id="panel-calendar" class="panel">
+      <div class="section-title mb-4">Drop Calendar</div>
+      <div class="section-meta">◈ UPCOMING — SOME DATES ARE CLASSIFIED</div>
+      <div class="calendar-wrap">
+        <div class="cal-nav">
+          <button class="cal-btn" onclick="calPrev()">‹</button>
+          <div class="cal-month" id="cal-month-label">June 2026</div>
+          <button class="cal-btn" onclick="calNext()">›</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-events-list" id="cal-events-list"></div>
+      </div>
+    </div>
+
+    <!-- VAULT -->
+    <div id="panel-vault" class="panel">
+      <div class="section-title mb-4">The Vault</div>
+      <div class="section-meta">◈ CLASSIFIED — REFERRAL REQUIRED</div>
+      <div class="vault-card">
+        <div class="vault-lock">🔐</div>
+        <div class="vault-title">Something's Being Built</div>
+        <div class="vault-desc">Unreleased previews, behind-the-scenes, and early access drops.<br/>Share your code with friends — the more referrals you bring, the sooner we unlock it.</div>
+        <div class="vault-progress"><div class="vault-progress-fill" id="vault-fill" style="width:0%"></div></div>
+        <div class="vault-progress-label" id="vault-label">0 / 3 referrals</div>
+        <div class="referral-code-box">
+          <div class="referral-code-val" id="referral-code-val">ALISTIC-????</div>
+          <button class="btn btn-ghost" style="padding:6px 12px;font-size:10px;" onclick="copyCode()">Copy</button>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);margin-bottom:20px;">Share this code. Hidden rewards await.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:400px;margin:0 auto;">
+          <div style="background:rgba(200,48,16,0.08);border:1px solid rgba(200,48,16,0.2);border-radius:4px;padding:12px;text-align:center;">
+            <div style="font-size:24px;margin-bottom:4px;">🔒</div>
+            <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);">1 REFERRAL</div>
+          </div>
+          <div style="background:rgba(200,48,16,0.08);border:1px solid rgba(200,48,16,0.2);border-radius:4px;padding:12px;text-align:center;">
+            <div style="font-size:24px;margin-bottom:4px;">🔒</div>
+            <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);">2 REFERRALS</div>
+          </div>
+          <div style="background:rgba(200,48,16,0.08);border:1px solid rgba(200,48,16,0.2);border-radius:4px;padding:12px;text-align:center;">
+            <div style="font-size:24px;margin-bottom:4px;">🔒</div>
+            <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);">3 REFERRALS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TERMINAL -->
+    <div id="panel-terminal" class="panel">
+      <div class="section-title mb-4">Terminal</div>
+      <div class="section-meta">◈ ALISTIC COMMAND LINE INTERFACE</div>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="term-dot"></div>
+          <div class="term-dot"></div>
+          <div class="term-dot"></div>
+          <div class="term-title">alistic@universe:~$</div>
+        </div>
+        <div class="terminal-body" id="term-body">
+          <div class="term-line success">ALISTIC UNIVERSE CLI v1.0</div>
+          <div class="term-line output">Type <span style="color:var(--amber);">help</span> to see available commands.</div>
+          <div class="term-line output">Some commands are hidden. Explore.</div>
+          <div class="term-line output" style="margin-top:8px;">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
+        </div>
+        <div class="terminal-input-row">
+          <div class="term-prompt-label">alistic@universe:~$</div>
+          <input class="term-input" id="term-input" placeholder="enter command..." onkeydown="handleTermInput(event)"/>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MOBILE NAV -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-inner">
+      <div class="mobile-nav-item active" onclick="showPanel('home')">
+        <div class="mobile-nav-icon">⚡</div>
+        <div class="mobile-nav-label">Home</div>
+      </div>
+      <div class="mobile-nav-item" onclick="showPanel('player')">
+        <div class="mobile-nav-icon">🎵</div>
+        <div class="mobile-nav-label">Music</div>
+      </div>
+      <div class="mobile-nav-item" onclick="showPanel('leaks')">
+        <div class="mobile-nav-icon">💧</div>
+        <div class="mobile-nav-label">Leaks</div>
+      </div>
+      <div class="mobile-nav-item" onclick="showPanel('polls')">
+        <div class="mobile-nav-icon">📊</div>
+        <div class="mobile-nav-label">Polls</div>
+      </div>
+      <div class="mobile-nav-item" onclick="showPanel('fancard')">
+        <div class="mobile-nav-icon">🪪</div>
+        <div class="mobile-nav-label">Fan Card</div>
+      </div>
+      <div class="mobile-nav-item" onclick="showPanel('guestbook')">
+        <div class="mobile-nav-icon">📒</div>
+        <div class="mobile-nav-label">Guestbook</div>
+      </div>
+      <div class="mobile-nav-item" onclick="showPanel('terminal')">
+        <div class="mobile-nav-icon">⬛</div>
+        <div class="mobile-nav-label">Terminal</div>
+      </div>
+      <div class="mobile-nav-item" onclick="showPanel('vault')">
+        <div class="mobile-nav-icon">🔐</div>
+        <div class="mobile-nav-label">Vault</div>
+      </div>
+    </div>
+  </nav>
+
+</div>
+
+<script>
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = (mx-4)+'px';
+  cursor.style.top = (my-4)+'px';
+});
+setInterval(() => {
+  rx += (mx-rx)*0.15; ry += (my-ry)*0.15;
+  ring.style.left = (rx-14)+'px';
+  ring.style.top = (ry-14)+'px';
+}, 16);
+
+// ─── LOADING ───
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loading-screen').classList.add('fade-out');
+    setTimeout(() => {
+      document.getElementById('loading-screen').style.display = 'none';
+      document.getElementById('app').classList.add('visible');
+      initAll();
+    }, 800);
+  }, 2200);
+});
+
+// ─── PANEL NAV ───
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.mobile-nav-item').forEach(n => n.classList.remove('active'));
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(n => { if(n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) n.classList.add('active'); });
+  const mobileItems = document.querySelectorAll('.mobile-nav-item');
+  mobileItems.forEach(n => { if(n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) n.classList.add('active'); });
+}
+
+// ─── COUNTERS ───
+function animateCounter(el, target, duration) {
+  let start = 0, step = target/60;
+  const iv = setInterval(() => {
+    start = Math.min(start+step, target);
+    el.textContent = Math.floor(start).toLocaleString();
+    if(start >= target) clearInterval(iv);
+  }, duration/60);
+}
+
+// ─── TRACKS ───
+const tracks = [
+  { title: 'Reflections', artist: 'Alistic & Bazaan', duration: '3:12', emoji: '🌙', locked: false },
+  { title: 'Safeena', artist: 'Alistic & Bazaan', duration: '2:30', emoji: '🔥', locked: false },
+  { title: 'Mere Nahi', artist: 'Alistic', duration: '3:16', emoji: '🌆', locked: false },
+  { title: 'Not Mine', artist: 'Alistic', duration: '2:16', emoji: '🌫️', locked: false },
+  { title: 'Meri Nazar Hai', artist: 'Alistic', duration: '1:00', emoji: '🔒', locked: true },
+  { title: 'Namaz e Ishq', artist: 'Alistic', duration: '1:00', emoji: '🔒', locked: true },
+  { title: '??????????', artist: 'Alistic', duration: '?:??', emoji: '🔐', locked: true },
+];
+let currentTrack = 0, isPlaying = false, progressInterval = null, progress = 0;
+
+function renderTracks() {
+  const el = document.getElementById('track-items');
+  el.innerHTML = tracks.map((t,i) => `
+    <div class="track-item ${i===currentTrack&&isPlaying?'playing':''}" onclick="${t.locked?'':(`selectTrack(${i})`)}">
+      <div class="track-num ${i===currentTrack&&isPlaying?'active':''}">${i===currentTrack&&isPlaying?'♫':(i+1)}</div>
+      <div class="track-info">
+        <div class="track-name ${i===currentTrack?'playing':''}">${t.emoji} ${t.title}</div>
+        <div class="track-feat">${t.artist}</div>
+      </div>
+      ${t.locked ? '<div class="track-locked">🔒</div>' : `<div class="track-duration">${t.duration}</div>`}
+    </div>
+  `).join('');
+}
+
+function selectTrack(i) {
+  currentTrack = i;
+  const t = tracks[i];
+  document.getElementById('now-playing-title').textContent = t.emoji+' '+t.title;
+  document.getElementById('now-playing-artist').textContent = t.artist;
+  document.getElementById('player-art').textContent = t.emoji;
+  progress = 0;
+  document.getElementById('progress-fill').style.width = '0%';
+  document.getElementById('time-current').textContent = '0:00';
+  document.getElementById('time-total').textContent = t.duration;
+  if(!isPlaying) togglePlay();
+  else renderTracks();
+}
+
+function togglePlay() {
+  const t = tracks[currentTrack];
+  if(t.locked) return;
+  isPlaying = !isPlaying;
+  document.getElementById('play-btn').textContent = isPlaying ? '⏸' : '▶';
+  document.getElementById('player-art').classList.toggle('playing', isPlaying);
+  if(isPlaying) {
+    const totalSecs = parseDuration(t.duration);
+    progressInterval = setInterval(() => {
+      progress += 1/totalSecs*100;
+      if(progress >= 100) { progress = 0; nextTrack(); return; }
+      document.getElementById('progress-fill').style.width = progress+'%';
+      const cur = Math.floor(progress/100*totalSecs);
+      document.getElementById('time-current').textContent = `${Math.floor(cur/60)}:${String(cur%60).padStart(2,'0')}`;
+    }, 1000);
+  } else {
+    clearInterval(progressInterval);
+  }
+  renderTracks();
+}
+
+function parseDuration(d) {
+  if(d.includes('?')) return 200;
+  const [m,s] = d.split(':');
+  return parseInt(m)*60+parseInt(s);
+}
+
+function nextTrack() {
+  clearInterval(progressInterval);
+  isPlaying = false;
+  progress = 0;
+  let next = (currentTrack+1) % tracks.length;
+  while(tracks[next].locked && next !== currentTrack) next = (next+1)%tracks.length;
+  selectTrack(next);
+}
+function prevTrack() {
+  clearInterval(progressInterval);
+  isPlaying = false;
+  progress = 0;
+  let prev = (currentTrack-1+tracks.length) % tracks.length;
+  while(tracks[prev].locked && prev !== currentTrack) prev = (prev-1+tracks.length)%tracks.length;
+  selectTrack(prev);
+}
+function seekTrack(e) {
+  const bar = document.getElementById('progress-bar');
+  const rect = bar.getBoundingClientRect();
+  progress = ((e.clientX - rect.left) / rect.width) * 100;
+  document.getElementById('progress-fill').style.width = progress+'%';
+}
+
+// ─── LEAKS ───
+const leakData = [
+  { title: 'Snippet 001', desc: 'Unreleased vocal take', emoji: '🎤', status: 'live', hours: 18 },
+  { title: 'Behind the Frame', desc: 'Fog shoot BTS clip', emoji: '📸', status: 'live', hours: 47 },
+  { title: 'Beat Sketch', desc: 'Unfinished instrumental', emoji: '🎹', status: 'soon', hours: 72 },
+];
+function renderLeaks() {
+  const grid = document.getElementById('leak-grid');
+  grid.innerHTML = leakData.map(l => `
+    <div class="leak-card">
+      <div class="leak-thumb">
+        ${l.emoji}
+        <span class="leak-status-badge badge-${l.status}">${l.status==='live'?'🔴 LIVE':l.status==='soon'?'⏳ SOON':'GONE'}</span>
+      </div>
+      <div class="leak-info">
+        <div class="leak-title">${l.title}</div>
+        <div class="leak-desc">${l.desc}</div>
+        <div class="countdown-row" data-hours="${l.hours}" data-id="cd-${l.title.replace(/\s/g,'')}"></div>
+      </div>
+    </div>
+  `).join('');
+  updateCountdowns();
+}
+function updateCountdowns() {
+  document.querySelectorAll('.countdown-row[data-hours]').forEach(row => {
+    let total = parseInt(row.dataset.hours)*3600;
+    const tick = () => {
+      if(total <= 0) { row.innerHTML = '<span style="font-family:var(--font-mono);font-size:11px;color:var(--text3);">EXPIRED</span>'; return; }
+      const h = Math.floor(total/3600), m = Math.floor((total%3600)/60), s = total%60;
+      row.innerHTML = `
+        <div class="countdown-unit"><div class="countdown-num">${String(h).padStart(2,'0')}</div><div class="countdown-label">HRS</div></div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit"><div class="countdown-num">${String(m).padStart(2,'0')}</div><div class="countdown-label">MIN</div></div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit"><div class="countdown-num">${String(s).padStart(2,'0')}</div><div class="countdown-label">SEC</div></div>
+      `;
+      total--;
+    };
+    tick();
+    setInterval(tick, 1000);
+  });
+}
+
+// ─── POLLS ───
+const polls = [
+  { id:'poll1', options:[
+    {label:'Dark cinematic', votes:142},
+    {label:'Soft Punjabi vibes', votes:88},
+    {label:'Experimental ambient', votes:61},
+    {label:'Raw hip-hop energy', votes:103},
+  ]},
+  { id:'poll2', options:[
+    {label:'Reflections', votes:201},
+    {label:'Safeena', votes:178},
+    {label:'Mere Nahi', votes:95},
+    {label:'Not Mine', votes:133},
+  ]},
+  { id:'poll3', options:[
+    {label:'Lahore', votes:312},
+    {label:'Karachi', votes:189},
+    {label:'Mumbai', votes:145},
+    {label:'Dubai', votes:78},
+  ]},
+];
+const pollVoted = {};
+function renderPolls() {
+  polls.forEach(p => {
+    const total = p.options.reduce((a,o)=>a+o.votes,0);
+    const el = document.getElementById(p.id+'-options');
+    el.innerHTML = p.options.map((o,i) => `
+      <div class="poll-option" onclick="vote('${p.id}',${i})">
+        <div class="poll-option-row">
+          <span>${o.label}</span>
+          <span id="${p.id}-pct-${i}">${Math.round(o.votes/total*100)}%</span>
+        </div>
+        <div class="poll-bar-bg">
+          <div class="poll-bar-fill ${pollVoted[p.id]===i?'voted':''}" id="${p.id}-bar-${i}" style="width:${Math.round(o.votes/total*100)}%"></div>
+        </div>
+      </div>
+    `).join('');
+  });
+}
+function vote(pollId, optIdx) {
+  if(pollVoted[pollId] !== undefined) return;
+  pollVoted[pollId] = optIdx;
+  const p = polls.find(x=>x.id===pollId);
+  p.options[optIdx].votes += 1;
+  document.getElementById(pollId+'-voted').style.display = 'block';
+  renderPolls();
+}
+
+// ─── FAN CARD ───
+function updateCard() {
+  const name = document.getElementById('fc-name-input').value || 'YOUR NAME';
+  const city = document.getElementById('fc-city-input').value || '—';
+  const since = document.getElementById('fc-since-input').value || '2026';
+  document.getElementById('fc-name-display').textContent = name.toUpperCase();
+  document.getElementById('fc-city-display').textContent = city.toUpperCase().slice(0,6);
+  document.getElementById('fc-since').textContent = since;
+}
+function generateCard() {
+  updateCard();
+  const id = 'ALISTIC-'+Math.floor(Math.random()*900000+100000);
+  document.getElementById('fc-id').textContent = 'ID: '+id;
+  document.getElementById('fc-tier').textContent = '01';
+  document.getElementById('fan-card-el').style.animation = 'none';
+  setTimeout(() => { document.getElementById('fan-card-el').style.animation = ''; }, 10);
+}
+function saveCard() {
+  alert('💀 Right-click the card and "Save image as..." or take a screenshot to save your fan card!');
+}
+
+// ─── GUESTBOOK ───
+const gbDefault = [
+  {name:'Zara K.', city:'Lahore', msg:'Reflections literally saved me on the worst night of my life. Thank you for making music that feels like it understands.', time:'2h ago'},
+  {name:'Ayaan M.', city:'Karachi', msg:'Been listening since 2022. The fog era is the best thing you\'ve done. More please.', time:'5h ago'},
+  {name:'Priya S.', city:'Mumbai', msg:'Found you through a reel at 3am. Now I can\'t stop. The neon photo is iconic.', time:'1d ago'},
+  {name:'Hassan R.', city:'Dubai', msg:'Not Mine on repeat. Every single day. Never stop making music bhai.', time:'2d ago'},
+];
+function renderGuestbook() {
+  const list = document.getElementById('guestbook-list');
+  const stored = JSON.parse(localStorage.getItem ? (localStorage.getItem('alistic-gb')||'[]') : '[]');
+  const all = [...stored, ...gbDefault];
+  list.innerHTML = all.map(e => `
+    <div class="guest-entry">
+      <div class="guest-header">
+        <div>
+          <span class="guest-name">${e.name}</span>
+          <span class="guest-city" style="margin-left:8px;">— ${e.city}</span>
+        </div>
+        <div class="guest-time">${e.time}</div>
+      </div>
+      <div class="guest-msg">${e.msg}</div>
+    </div>
+  `).join('');
+}
+function postGuest() {
+  const name = document.getElementById('gb-name').value.trim();
+  const city = document.getElementById('gb-city').value.trim();
+  const msg = document.getElementById('gb-msg').value.trim();
+  if(!name || !msg) { alert('Name and message required!'); return; }
+  const entry = { name, city: city||'Unknown', msg, time: 'Just now' };
+  let stored = [];
+  try { stored = JSON.parse(localStorage.getItem('alistic-gb')||'[]'); } catch(e) {}
+  stored.unshift(entry);
+  try { localStorage.setItem('alistic-gb', JSON.stringify(stored.slice(0,20))); } catch(e) {}
+  document.getElementById('gb-name').value='';
+  document.getElementById('gb-city').value='';
+  document.getElementById('gb-msg').value='';
+  renderGuestbook();
+}
+
+// ─── CALENDAR ───
+let calYear=2026, calMonth=5;
+const calEvents = [
+  {day:15, title:'New Single Drop', type:'music', color:'#e8a020'},
+  {day:21, title:'????? (Classified)', type:'classified', color:'#c83010'},
+  {day:28, title:'BTS Gallery Release', type:'content', color:'#20c8a0'},
+  {day:4, title:'Snippet Leak #4', type:'leak', color:'#f5c060', nextMonth: true},
+];
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function renderCal() {
+  document.getElementById('cal-month-label').textContent = `${months[calMonth]} ${calYear}`;
+  const grid = document.getElementById('cal-grid');
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const today = new Date();
+  let html = days.map(d=>`<div class="cal-day-label">${d}</div>`).join('');
+  for(let i=0;i<firstDay;i++) html += `<div class="cal-day empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++) {
+    const isToday = today.getDate()===d && today.getMonth()===calMonth && today.getFullYear()===calYear;
+    const hasEv = calEvents.some(e=>e.day===d && !e.nextMonth);
+    html += `<div class="cal-day ${isToday?'today':''} ${hasEv?'has-event':''}">${d}</div>`;
+  }
+  grid.innerHTML = html;
+  const evList = document.getElementById('cal-events-list');
+  evList.innerHTML = '<div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:0.15em;margin-bottom:12px;">UPCOMING EVENTS</div>' +
+    calEvents.filter(e=>!e.nextMonth).map(e=>`
+      <div class="cal-event">
+        <div class="cal-event-dot" style="background:${e.color};box-shadow:0 0 8px ${e.color}55;"></div>
+        <div class="cal-event-date">${months[calMonth].slice(0,3).toUpperCase()} ${e.day}</div>
+        <div class="cal-event-title">${e.title}</div>
+        <div class="cal-event-type">${e.type}</div>
+      </div>
+    `).join('');
+}
+function calPrev() { calMonth--; if(calMonth<0){calMonth=11;calYear--;} renderCal(); }
+function calNext() { calMonth++; if(calMonth>11){calMonth=0;calYear++;} renderCal(); }
+
+// ─── VAULT ───
+function genReferralCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = 'AL-';
+  for(let i=0;i<6;i++) code += chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('referral-code-val').textContent = code;
+}
+function copyCode() {
+  const code = document.getElementById('referral-code-val').textContent;
+  if(navigator.clipboard) navigator.clipboard.writeText(code);
+  const btn = document.querySelector('.vault-card .btn-ghost');
+  btn.textContent = 'Copied!';
+  setTimeout(()=>{btn.textContent='Copy';},2000);
+}
+
+// ─── TERMINAL ───
+const termCommands = {
+  help: () => [
+    {t:'info', m:'Available commands:'},
+    {t:'output', m:'  help         — show this list'},
+    {t:'output', m:'  about        — who is Alistic?'},
+    {t:'output', m:'  music        — discography'},
+    {t:'output', m:'  drop         — next drop info'},
+    {t:'output', m:'  location     — where to find Alistic'},
+    {t:'output', m:'  clear        — clear terminal'},
+    {t:'output', m:'  ...          — some commands are hidden 👁'},
+  ],
+  about: () => [{t:'info',m:'Alistic — Music artist from Lahore/Pakistan.'},{t:'output',m:'Making cinematic, atmospheric desi music since 2020.'},{t:'output',m:'The fog era has begun. New era loading.'}],
+  music: () => [{t:'info',m:'Discography:'},{t:'output',m:'  01. Reflections'},{t:'output',m:'  02. Safeena'},{t:'output',m:'  03. Mere Nahi'},{t:'output',m:'  04. Not Mine'},{t:'output',m:'  05-07. [CLASSIFIED]'}],
+  drop: () => [{t:'info',m:'Next drop: JULY 2026'},{t:'output',m:'Location: everywhere.'},{t:'output',m:'Status: NEW ERA LOADING...'}],
+  location: () => [{t:'output',m:'Instagram: @alisticmusic'},{t:'output',m:'Spotify: Alistic'},{t:'output',m:'YouTube: Alistic Music'}],
+  clear: () => { document.getElementById('term-body').innerHTML = ''; return []; },
+  fog: () => [{t:'success',m:'🌫️ You found a hidden command.'},{t:'output',m:'The fog is not weather. It\'s a state of mind.'},{t:'output',m:'Keep looking. There are more.'}],
+  neon: () => [{t:'success',m:'🌆 Another hidden command found.'},{t:'output',m:'Neon doesn\'t shine in daylight. Neither does this music.'},{t:'output',m:'Type: "lahore" for the next fragment.'}],
+  lahore: () => [{t:'success',m:'🏙️ Lahore fragment unlocked.'},{t:'output',m:'The city that made the sound. The sound that made the era.'},{t:'output',m:'Recording Session 001 — 2AM — Studio 7, DHA'},{t:'info',m:'🔓 Fragment 1/3 collected. Type "vault" to check progress.'}],
+  vault: () => [{t:'info',m:'Vault progress: 0/3 referrals'},{t:'output',m:'Share your referral code to unlock hidden content.'}],
+  exit: () => [{t:'error',m:'There is no exit from ALISTIC UNIVERSE.'}],
+};
+function handleTermInput(e) {
+  if(e.key !== 'Enter') return;
+  const input = document.getElementById('term-input');
+  const cmd = input.value.trim().toLowerCase();
+  input.value = '';
+  if(!cmd) return;
+  const body = document.getElementById('term-body');
+  const promptLine = document.createElement('div');
+  promptLine.className = 'term-line prompt';
+  promptLine.textContent = '$ '+cmd;
+  body.appendChild(promptLine);
+  const fn = termCommands[cmd];
+  if(fn) {
+    const results = fn();
+    results.forEach(r => {
+      const line = document.createElement('div');
+      line.className = 'term-line '+r.t;
+      line.textContent = r.m;
+      body.appendChild(line);
+    });
+  } else {
+    const err = document.createElement('div');
+    err.className = 'term-line error';
+    err.textContent = `command not found: ${cmd}. Type 'help' for commands.`;
+    body.appendChild(err);
+  }
+  body.scrollTop = body.scrollHeight;
+}
+
+// ─── INIT ───
+function initAll() {
+  animateCounter(document.getElementById('counter-fans'), 4820, 2000);
+  animateCounter(document.getElementById('counter-days'), 24, 1500);
+  renderTracks();
+  renderLeaks();
+  renderPolls();
+  renderGuestbook();
+  renderCal();
+  genReferralCode();
+  selectTrack(0);
+}
+</script>
+</body>
+</html>
